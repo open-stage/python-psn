@@ -27,8 +27,9 @@
 Test packing and parsing our own data.
 """
 
-import pypsn
+from struct import unpack_from
 
+import pypsn
 
 psn_info = pypsn.PsnInfoPacket(
     info=pypsn.PsnInfo(
@@ -165,3 +166,31 @@ def test_info_data(pypsn_module):
             assert ("tracker_" + str(tracker_id)).encode("UTF-8") == data.trackers[
                 tracker_id
             ].tracker_name
+
+
+def _chunk_payloads(data, expected_flags):
+    # parse_chunk masks off the subchunk bit, so inspect the wire headers here.
+    payloads = []
+    for has_subchunks in expected_flags:
+        _, field = unpack_from("<HH", data)
+        assert bool(field & 0x8000) == has_subchunks
+        size = field & 0x7FFF
+        assert len(data) >= 4 + size
+        payloads.append(data[4 : 4 + size])
+        data = data[4 + size :]
+    assert not data
+    return payloads
+
+
+def test_info_subchunk_flags():
+    (packet,) = _chunk_payloads(get_test_info(), [True])
+    _, _, trackers = _chunk_payloads(packet, [False, False, True])
+    for tracker in _chunk_payloads(trackers, [True] * len(psn_info.trackers)):
+        _chunk_payloads(tracker, [False])  # tracker name
+
+
+def test_data_subchunk_flags():
+    (packet,) = _chunk_payloads(get_test_data(), [True])
+    _, trackers = _chunk_payloads(packet, [False, True])
+    for tracker in _chunk_payloads(trackers, [True] * len(psn_data.trackers)):
+        _chunk_payloads(tracker, [False] * 7)
