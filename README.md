@@ -101,24 +101,26 @@ See examples folder for some more examples.
 - Typed, no-strict
 - Initial pytest testing provided together with CI/CD setup
 
-### Type hints
-
-* At this point, the `--no-strict-optional` is needed for mypy tests to pass:
-
-```bash
-mypy pypsn/*py  --pretty  --no-strict-optional
-```
 ### Format
 
 - To format, use [ruff](https://docs.astral.sh/ruff/)
 
+```bash
+uv run ruff format .
+```
+
 ### Testing
 
-- to test, use `pytest`
-- to test typing with mypy use
+- To test, use pytest:
 
 ```bash
-pytest --mypy -m mypy pypsn/*py
+uv run pytest
+```
+
+- To test typing with mypy use:
+
+```bash
+uv run pytest --mypy -m mypy pypsn/*py
 ```
 
 ## Citation
@@ -131,7 +133,7 @@ please cite it as follows:
   title        = {pyPSN: Python Library for PosiStageNet},
   author       = {{OpenStage}},
   year         = {2025},
-  version      = {0.2.3},
+  version      = {0.2.5},
   url          = {https://github.com/open-stage/python-psn}
 }
 ```
