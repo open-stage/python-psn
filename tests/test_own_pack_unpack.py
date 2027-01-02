@@ -1,7 +1,7 @@
 #!/bin/env python3
 # MIT License
 #
-# Copyright (C) 2024 Matthew Franklin, vanous
+# Copyright (C) 2024 Matthew Franklin, ledondev520, m-tthw, vanous
 #
 # This file is part of pypsn.
 #

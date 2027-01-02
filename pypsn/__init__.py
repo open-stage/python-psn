@@ -1,7 +1,7 @@
 #!/bin/env python3
 # MIT License
 #
-# Copyright (C) 2023 Matthew Franklin, vanous
+# Copyright (C) 2023 Matthew Franklin, ledondev520, m-tthw, vanous
 #
 # This file is part of pypsn.
 #
@@ -35,7 +35,7 @@ import os
 from threading import Thread
 import multicast_expert
 
-__version__ = "0.2.4"
+__version__ = "0.2.5"
 
 
 class PsnVector3:
